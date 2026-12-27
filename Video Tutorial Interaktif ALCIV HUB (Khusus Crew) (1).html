@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Tutorial ALCIV HUB (Khusus Crew)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            alciv: {
+              50: '#f5f0ff',
+              100: '#ebe0ff',
+              200: '#d7c2ff',
+              500: '#7c3aed',
+              600: '#6d28d9',
+              700: '#5b21b6',
+              800: '#4c1d95',
+              900: '#3b0764',
+            },
+            gold: {
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: #f6f4fb; font-family: 'Inter', sans-serif; }
+    .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-stage { animation: fadeSlide 0.35s ease-out forwards; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-alciv-900 via-alciv-800 to-alciv-600 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 class="font-display font-extrabold text-lg sm:text-xl tracking-tight">
+          VIDEO TUTORIAL <span class="text-gold-300">ALCIV HUB</span>
+        </h1>
+        <p class="text-xs text-purple-200">
+          Panduan Khusus Crew &amp; Audio VO Natural Bahasa Indonesia —
+          <code class="bg-white/15 px-1.5 py-0.5 rounded text-gold-300 font-mono text-[11px]">SISTEM_REKAP_ALCIV_V2_3.html</code>
+        </p>
+      </div>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold self-start sm:self-auto">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        5 Bab Khusus Crew + VO Natural
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+      <!-- Kolom Kiri: Pemutar Video Interaktif -->
+      <div class="xl:col-span-8 space-y-5">
+        <div class="bg-alciv-900 rounded-3xl shadow-2xl overflow-hidden border border-purple-800/60">
+
+          <!-- Layar Video / Stage Interaktif -->
+          <div class="relative aspect-video bg-gradient-to-br from-alciv-900 via-alciv-800 to-slate-900 overflow-hidden select-none">
+            <!-- Badge Bab Pojok Kiri Atas -->
+            <div class="absolute top-3 left-3 z-30 flex items-center gap-2 pointer-events-none">
+              <span id="stageChapterBadge" class="px-2.5 py-1 rounded-full bg-alciv-900/90 backdrop-blur text-gold-300 text-[10px] sm:text-xs font-extrabold tracking-wide shadow-md border border-gold-400/30">
+                BAB 1 / 5
+              </span>
+              <span id="stageChapterTitle" class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-white/95 backdrop-blur text-alciv-900 text-[10px] sm:text-xs font-bold shadow">
+                Login dengan ID Crew
+              </span>
+            </div>
+
+            <!-- Konten Simulasi Dinamis -->
+            <div id="stageContent" class="absolute inset-0 flex items-center justify-center p-4 sm:p-8 pb-16 sm:pb-20">
+              <!-- Diisi dinamis oleh JS -->
+            </div>
+
+            <!-- Overlay Tombol Play Tengah saat Pause -->
+            <button
+              id="stageCenterPlay"
+              type="button"
+              onclick="togglePlay()"
+              class="absolute inset-0 z-20 flex items-center justify-center bg-black/25 hover:bg-black/35 transition group"
+              title="Mulai Video Tutorial"
+            >
+              <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gold-400 text-alciv-900 flex items-center justify-center shadow-2xl group-hover:scale-105 transition">
+                <svg class="w-8 h-8 sm:w-10 sm:h-10 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </span>
+            </button>
+
+            <!-- Subtitle -->
+            <div id="stageSubtitle" class="absolute bottom-3 left-3 right-3 z-30 pointer-events-none flex justify-center">
+              <p id="stageSubtitleText" class="bg-black/80 backdrop-blur text-white text-xs sm:text-sm font-medium px-4 py-2 rounded-2xl text-center max-w-2xl shadow-lg border border-white/10">
+                Halo tim ALCIV! Klik tombol Play untuk memulai panduan penggunaan ALCIV HUB.
+              </p>
+            </div>
+          </div>
+
+          <!-- Kontrol Pemutar -->
+          <div class="p-3.5 sm:p-4 bg-alciv-900 text-white space-y-3">
+            <!-- Timeline -->
+            <div class="space-y-1">
+              <div id="timelineContainer" onclick="seekFromClick(event)" class="relative h-2.5 bg-white/15 rounded-full cursor-pointer overflow-hidden">
+                <div id="timelineFill" class="h-full bg-gradient-to-r from-alciv-500 to-gold-400 rounded-full transition-all duration-100" style="width: 0%;"></div>
+              </div>
+              <div id="timelineMarkers" class="grid grid-cols-5 gap-1 pt-0.5"></div>
+            </div>
+
+            <!-- Baris Tombol Kontrol -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <!-- Kiri: Prev, Play/Pause, Next, Waktu -->
+              <div class="flex items-center gap-1.5 sm:gap-2">
+                <button type="button" onclick="prevChapter()" title="Bab Sebelumnya" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition active:scale-95">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                </button>
+                <button id="playPauseBtn" type="button" onclick="togglePlay()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gold-400 hover:bg-gold-500 text-alciv-900 font-extrabold text-xs transition active:scale-95">
+                  <svg id="playIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <svg id="pauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                  <span id="playPauseText">Play</span>
+                </button>
+                <button type="button" onclick="nextChapter()" title="Bab Selanjutnya" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition active:scale-95">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M16 18h2V6h-2zm-11 0l8.5-6L5 6z"/></svg>
+                </button>
+                <span id="timeLabel" class="text-[11px] font-mono text-purple-200 ml-1">00:00 / 00:10</span>
+              </div>
+
+              <!-- Kanan: VO, Ulang VO, CC, Speed -->
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <button id="voToggleBtn" type="button" onclick="toggleVO()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/90 hover:bg-emerald-500 text-white text-[11px] font-bold transition active:scale-95">
+                  <span id="voToggleText">VO ON</span>
+                </button>
+                <button type="button" onclick="replayCurrentVO()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold transition active:scale-95">
+                  ↻ Ulang VO
+                </button>
+                <button id="subToggleBtn" type="button" onclick="toggleSubtitle()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-gold-300 text-[11px] font-bold transition active:scale-95">
+                  CC
+                </button>
+                <select id="speedSelector" onchange="onSpeedChange()" class="bg-alciv-800 border border-purple-500/50 text-white text-[11px] font-bold rounded-xl px-2 py-1.5 outline-none focus:border-gold-400">
+                  <option value="0.75">0.75x</option>
+                  <option value="1" selected>1x</option>
+                  <option value="1.25">1.25x</option>
+                  <option value="1.5">1.5x</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Bar Pilih Suara -->
+            <div class="pt-2 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
+              <div class="flex items-center gap-2 text-purple-200 min-w-0">
+                <span class="shrink-0 font-semibold">Suara Narator:</span>
+                <select id="voiceSelector" onchange="onVoiceChange()" class="bg-alciv-900/90 text-white border border-purple-500/50 rounded-lg px-2 py-1 text-[11px] max-w-[230px] sm:max-w-xs outline-none focus:border-gold-400">
+                  <option value="">Memuat daftar suara...</option>
+                </select>
+              </div>
+              <span class="text-[10px] text-purple-300">Tips: Chrome/Edge memiliki suara Google Bahasa Indonesia / Gadis / Ardi yang paling natural.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 1 Contoh ID Crew -->
+        <div class="bg-white rounded-3xl shadow-sm border border-purple-100 overflow-hidden">
+          <div class="px-5 py-3.5 bg-alciv-50 border-b border-purple-100 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-bold text-alciv-900 text-sm sm:text-base flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>
+                Contoh ID Crew untuk Latihan
+              </h2>
+              <p class="text-[11px] text-slate-500">Gunakan ID masing-masing yang dibagikan koordinator. Ini hanya 1 contoh format ID Crew.</p>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-alciv-800 text-gold-300">1 Contoh</span>
+          </div>
+          <div id="crewIdBadges" class="p-4 sm:p-5"></div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Playlist 5 Bab Khusus Crew -->
+      <aside class="xl:col-span-4 bg-white rounded-3xl shadow-sm border border-purple-100 overflow-hidden xl:sticky xl:top-5">
+        <div class="px-5 py-4 bg-alciv-800 text-white flex items-center justify-between">
+          <div>
+            <h2 class="font-display font-bold text-base">Playlist Tutorial Crew</h2>
+            <p class="text-[11px] text-purple-200">Klik bab untuk langsung melompat</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-gold-400 text-alciv-900 text-[10px] font-extrabold">5 BAB</span>
+        </div>
+        <div id="chapterList" class="divide-y divide-purple-50 max-h-[560px] overflow-y-auto"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="py-4 text-center text-xs text-slate-400">
+    &copy; 2026 <strong class="text-alciv-700">ALCIV</strong> — Video Tutorial Interaktif Khusus Crew
+  </footer>
+
+  <script>
+    const CHAPTERS = [
+      {
+        title: 'Login dengan ID Crew',
+        duration: 10000,
+        subtitle: 'Halo tim ALCIV! Masukkan ID Crew kamu lalu klik tombol Masuk ke Sistem.',
+        voText: 'Halo tim ALCIV! Untuk mulai menggunakan ALCIV HUB, cukup masukkan ID Crew kamu yang sudah diberikan koordinator, lalu klik tombol Masuk ke Sistem. Misalnya seperti contoh, ALC-001.',
+        html: `
+          <div class="animate-stage w-full max-w-sm bg-white rounded-2xl shadow-2xl overflow-hidden border border-purple-200">
+            <div class="bg-alciv-900 px-5 py-4 text-center text-white">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold-400 text-alciv-900 text-[10px] font-extrabold mb-1">ACTIVITY HUB</span>
+              <h3 class="font-display font-extrabold text-xl">ALCIV <span class="text-gold-300">HUB</span></h3>
+            </div>
+            <div class="p-5 space-y-3">
+              <div>
+                <p class="text-[10px] font-bold uppercase text-alciv-800 mb-1">ID Crew</p>
+                <div class="w-full px-3 py-2.5 rounded-xl border-2 border-alciv-600 bg-alciv-50 font-mono font-extrabold text-alciv-900 text-sm tracking-wider">
+                  ALC-001
+                </div>
+              </div>
+              <div class="w-full py-2.5 rounded-xl bg-alciv-600 text-white text-center font-bold text-xs shadow">
+                Masuk ke Sistem
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: 'Pilih Divisi & Filter Bulan',
+        duration: 10000,
+        subtitle: 'Pilih divisi kamu di bagian atas dan atur Filter Bulan sesuai kebutuhan.',
+        voText: 'Setelah masuk, di bagian atas kamu bisa memilih divisi kamu, seperti ALCIV STUDIO, ALCIV SPORT, ALCIV FUTSAL CHAMPIONSHIP, atau SKENA SEKOLAHAN. Gunakan juga filter bulan di sebelah kanan untuk melihat data di bulan tertentu.',
+        html: `
+          <div class="animate-stage w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden border border-purple-200 p-4 sm:p-5 space-y-4">
+            <div class="bg-gradient-to-r from-alciv-900 to-alciv-700 rounded-xl p-3 text-white space-y-2.5">
+              <p class="font-display font-extrabold text-sm">ALCIV <span class="text-gold-300">ACTIVITY HUB</span></p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-white/15 text-[10px] font-bold">SEMUA DIVISI</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/15 text-[10px] font-bold">ALCIV STUDIO</span>
+                <span class="px-2.5 py-1 rounded-lg bg-gold-400 text-alciv-900 text-[10px] font-extrabold shadow">ALCIV SPORT</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/15 text-[10px] font-bold">SKENA SEKOLAHAN</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between bg-alciv-50 border border-purple-200 rounded-xl p-3">
+              <span class="text-xs font-bold text-alciv-900">Filter Bulan Global</span>
+              <span class="px-3 py-1 rounded-lg bg-white border border-purple-300 text-xs font-bold text-alciv-700">Desember 2026 ▾</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: 'Input On-Duty Kegiatan',
+        duration: 12000,
+        subtitle: 'Buka tab Rekapan Kegiatan, pilih kegiatan, isi peran kamu, lalu klik Simpan On-Duty.',
+        voText: 'Sekarang masuk ke tab Rekapan Kegiatan untuk mencatat On-Duty kamu. Pilih divisi dan nama kegiatannya. Kalau belum ada di daftar, pilih Tambah Nama Kegiatan Baru. Isi tanggal serta peran kamu, misalnya Fotografer atau Editor, lalu klik Simpan On-Duty.',
+        html: `
+          <div class="animate-stage w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden border border-purple-200">
+            <div class="px-4 py-2.5 bg-alciv-50 border-b border-purple-100 flex items-center justify-between">
+              <h4 class="font-display font-bold text-alciv-900 text-xs sm:text-sm">Input On-Duty Kegiatan</h4>
+              <span class="px-2 py-0.5 rounded-full bg-gold-400 text-alciv-900 text-[10px] font-extrabold">ON-DUTY</span>
+            </div>
+            <div class="p-4 space-y-2.5 text-xs">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="p-2 rounded-xl border border-slate-200 bg-slate-50"><span class="text-[10px] text-slate-400 block">Divisi</span><strong>ALCIV SPORT</strong></div>
+                <div class="p-2 rounded-xl border border-slate-200 bg-slate-50"><span class="text-[10px] text-slate-400 block">Tanggal</span><strong>28 Des 2026</strong></div>
+              </div>
+              <div class="p-2 rounded-xl border border-alciv-500 bg-alciv-50"><span class="text-[10px] text-alciv-700 block font-semibold">Pilih Kegiatan</span><strong>Turnamen Futsal Pelajar Cup</strong></div>
+              <div class="p-2 rounded-xl border border-slate-200 bg-slate-50"><span class="text-[10px] text-slate-400 block">Peran / Catatan</span><strong>Fotografer &amp; Editor</strong></div>
+              <div class="w-full py-2 rounded-xl bg-alciv-600 text-white text-center font-bold shadow">+ Simpan On-Duty</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: 'Catat Konten Diposting',
+        duration: 11000,
+        subtitle: 'Pindah ke tab Konten Diposting, isi judul, platform, tanggal, dan link postingan.',
+        voText: 'Selanjutnya di tab Konten Diposting, kamu bisa mencatat setiap konten yang sudah tayang. Cukup isi divisi, judul konten, pilih platform seperti Instagram Reels atau TikTok, masukkan tanggal posting dan link-nya kalau ada, lalu klik Simpan Konten.',
+        html: `
+          <div class="animate-stage w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden border border-purple-200 p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-purple-100 pb-2">
+              <h4 class="font-display font-bold text-alciv-900 text-xs sm:text-sm">Konten Diposting</h4>
+              <span class="px-2 py-0.5 rounded-full bg-alciv-100 text-alciv-800 text-[10px] font-bold">Arsip Divisi</span>
+            </div>
+            <div class="rounded-xl border border-purple-200 bg-alciv-50/60 p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-alciv-800 text-gold-300 text-[10px] font-bold">Instagram Reels</span>
+                <span class="text-[10px] text-slate-500 font-semibold">28 Des 2026</span>
+              </div>
+              <p class="font-display font-bold text-alciv-900 text-sm">Aftermovie Final Futsal 2026</p>
+              <p class="text-[11px] text-alciv-700 font-bold">Buka Link ↗</p>
+            </div>
+            <div class="w-full py-2 rounded-xl bg-alciv-600 text-white text-center font-bold text-xs shadow">+ Simpan Konten</div>
+          </div>
+        `
+      },
+      {
+        title: 'Kelola Plan Divisi & Sync',
+        duration: 11000,
+        subtitle: 'Tambahkan agenda di tab Plan Divisi dan ubah status dengan sekali klik. Otomatis sync ke Cloud!',
+        voText: 'Terakhir, di tab Plan Divisi kamu bisa menambahkan agenda atau target konten divisi lengkap dengan nama PIC. Klik badge status untuk mengganti antara Planned, In Progress, atau Done. Tenang saja, semua data kamu otomatis tersinkronisasi ke Google Sheets!',
+        html: `
+          <div class="animate-stage w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden border border-purple-200 p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-purple-100 pb-2">
+              <h4 class="font-display font-bold text-alciv-900 text-xs sm:text-sm">Plan Divisi</h4>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">● Auto-Sync Cloud</span>
+            </div>
+            <div class="p-3 rounded-xl border border-purple-100 bg-alciv-50/40 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[10px] font-bold text-alciv-700">ALCIV SPORT • PIC: Dieto</p>
+                <p class="font-display font-bold text-alciv-900 text-xs sm:text-sm">Technical Meeting Liga Futsal</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-gold-300 text-alciv-900 text-[10px] font-extrabold shrink-0">In Progress ↻</span>
+            </div>
+            <div class="p-3 rounded-xl border border-purple-100 bg-alciv-50/40 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[10px] font-bold text-alciv-700">ALCIV STUDIO • PIC: Tim</p>
+                <p class="font-display font-bold text-alciv-900 text-xs sm:text-sm">Editing Reels Highlight</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[10px] font-extrabold shrink-0">Done ↻</span>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    const SAMPLE_CREW = { id: 'ALC-001', name: 'Dieto Pratama', label: 'Crew Alciv' };
+
+    let currentChapterIdx = 0;
+    let isPlaying = false;
+    let voEnabled = true;
+    let subEnabled = true;
+    let elapsedMs = 0;
+    let lastTimestamp = null;
+    let playbackRate = 1;
+    let selectedVoiceURI = '';
+
+    function formatTime(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function stopVO() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function speakText(text) {
+      if (!voEnabled || !('speechSynthesis' in window) || !text) return;
+      stopVO();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'id-ID';
+      utter.rate = playbackRate;
+      utter.pitch = 1.0;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (selectedVoiceURI) {
+        const chosen = voices.find(v => v.voiceURI === selectedVoiceURI);
+        if (chosen) utter.voice = chosen;
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    function updatePlayButtonsUI() {
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const playText = document.getElementById('playPauseText');
+      const centerPlay = document.getElementById('stageCenterPlay');
+
+      if (playIcon) playIcon.classList.toggle('hidden', isPlaying);
+      if (pauseIcon) pauseIcon.classList.toggle('hidden', !isPlaying);
+      if (playText) playText.textContent = isPlaying ? 'Pause' : 'Play';
+      if (centerPlay) centerPlay.classList.toggle('hidden', isPlaying);
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      updatePlayButtonsUI();
+      if (isPlaying) {
+        const ch = CHAPTERS[currentChapterIdx];
+        if (elapsedMs >= ch.duration) elapsedMs = 0;
+        if (voEnabled) speakText(ch.voText || ch.subtitle);
+      } else {
+        stopVO();
+      }
+    }
+
+    function prevChapter() {
+      if (currentChapterIdx > 0) loadChapter(currentChapterIdx - 1, isPlaying);
+    }
+
+    function nextChapter() {
+      if (currentChapterIdx < CHAPTERS.length - 1) loadChapter(currentChapterIdx + 1, isPlaying);
+    }
+
+    function onSpeedChange() {
+      const sel = document.getElementById('speedSelector');
+      playbackRate = Number(sel.value) || 1;
+      if (isPlaying && voEnabled) replayCurrentVO();
+    }
+
+    function toggleVO() {
+      voEnabled = !voEnabled;
+      const btn = document.getElementById('voToggleBtn');
+      const txt = document.getElementById('voToggleText');
+      if (voEnabled) {
+        if (btn) btn.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/90 hover:bg-emerald-500 text-white text-[11px] font-bold transition active:scale-95';
+        if (txt) txt.textContent = 'VO ON';
+        replayCurrentVO();
+      } else {
+        if (btn) btn.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-500/90 hover:bg-rose-500 text-white text-[11px] font-bold transition active:scale-95';
+        if (txt) txt.textContent = 'VO OFF';
+        stopVO();
+      }
+    }
+
+    function replayCurrentVO() {
+      const ch = CHAPTERS[currentChapterIdx];
+      if (!ch) return;
+      if (!voEnabled) { toggleVO(); return; }
+      speakText(ch.voText || ch.subtitle);
+    }
+
+    function toggleSubtitle() {
+      subEnabled = !subEnabled;
+      const subEl = document.getElementById('stageSubtitle');
+      if (subEl) subEl.classList.toggle('hidden', !subEnabled);
+      const btn = document.getElementById('subToggleBtn');
+      if (btn) {
+        btn.classList.toggle('text-gold-300', subEnabled);
+        btn.classList.toggle('text-white/40', !subEnabled);
+      }
+    }
+
+    function renderTimelineMarkers() {
+      const container = document.getElementById('timelineMarkers');
+      if (container) {
+        container.innerHTML = CHAPTERS.map((ch, idx) => {
+          const active = idx === currentChapterIdx;
+          return `<button type="button" onclick="loadChapter(${idx}, true)" title="Bab ${idx + 1}: ${ch.title}" class="h-1.5 rounded-full transition-all ${active ? 'bg-gold-400' : 'bg-white/20 hover:bg-white/40'}"></button>`;
+        }).join('');
+      }
+      renderChapterList();
+    }
+
+    function renderChapterList() {
+      const list = document.getElementById('chapterList');
+      if (!list) return;
+      list.innerHTML = CHAPTERS.map((ch, idx) => {
+        const active = idx === currentChapterIdx;
+        return `
+          <button
+            type="button"
+            onclick="loadChapter(${idx}, true)"
+            class="w-full text-left px-5 py-3.5 flex items-start gap-3 transition ${active ? 'bg-alciv-50 border-l-4 border-gold-400' : 'hover:bg-slate-50'}"
+          >
+            <span class="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold ${active ? 'bg-alciv-800 text-gold-300' : 'bg-alciv-100 text-alciv-800'}">
+              ${idx + 1}
+            </span>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs sm:text-sm font-bold ${active ? 'text-alciv-900' : 'text-slate-700'} leading-snug">${ch.title}</p>
+              <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-2">${ch.subtitle}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCrewIdBadges() {
+      const container = document.getElementById('crewIdBadges');
+      if (!container) return;
+      container.innerHTML = `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-alciv-50 border border-purple-200">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-extrabold text-alciv-900 text-sm">${SAMPLE_CREW.id}</span>
+              <span class="px-2 py-0.5 rounded-full bg-alciv-800 text-gold-300 text-[10px] font-bold uppercase">Crew</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5">${SAMPLE_CREW.name} — ${SAMPLE_CREW.label}</p>
+          </div>
+          <button
+            type="button"
+            onclick="copySampleId('${SAMPLE_CREW.id}', this)"
+            class="px-3.5 py-2 rounded-xl bg-alciv-700 hover:bg-alciv-800 text-white text-xs font-bold transition active:scale-95 shrink-0"
+          >
+            Copy ID
+          </button>
+        </div>
+      `;
+    }
+
+    function copySampleId(id, btnEl) {
+      const ta = document.createElement('textarea');
+      ta.value = id;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (btnEl) {
+        const prev = btnEl.textContent;
+        btnEl.textContent = 'Tersalin!';
+        setTimeout(() => { btnEl.textContent = prev; }, 1500);
+      }
+    }
+
+    function loadChapter(idx, autoPlay = false) {
+      currentChapterIdx = Math.max(0, Math.min(CHAPTERS.length - 1, idx));
+      elapsedMs = 0;
+      const ch = CHAPTERS[currentChapterIdx];
+
+      document.getElementById('stageChapterBadge').textContent = `BAB ${currentChapterIdx + 1} / ${CHAPTERS.length}`;
+      document.getElementById('stageChapterTitle').textContent = ch.title;
+      document.getElementById('stageSubtitleText').textContent = ch.subtitle;
+      document.getElementById('stageContent').innerHTML = ch.html;
+
+      updateTimelineUI();
+      renderTimelineMarkers();
+
+      isPlaying = autoPlay;
+      updatePlayButtonsUI();
+      if (autoPlay) {
+        if (voEnabled) speakText(ch.voText || ch.subtitle);
+      } else {
+        stopVO();
+      }
+    }
+
+    function updateTimelineUI() {
+      const ch = CHAPTERS[currentChapterIdx];
+      const pct = ch ? Math.min(100, (elapsedMs / ch.duration) * 100) : 0;
+      const fill = document.getElementById('timelineFill');
+      if (fill) fill.style.width = `${pct}%`;
+      const lbl = document.getElementById('timeLabel');
+      if (lbl && ch) lbl.textContent = `${formatTime(elapsedMs)} / ${formatTime(ch.duration)}`;
+    }
+
+    function seekFromClick(e) {
+      const bar = document.getElementById('timelineContainer');
+      const ch = CHAPTERS[currentChapterIdx];
+      if (!bar || !ch) return;
+      const rect = bar.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      elapsedMs = ratio * ch.duration;
+      updateTimelineUI();
+    }
+
+    function tick(timestamp) {
+      if (lastTimestamp === null) lastTimestamp = timestamp;
+      const delta = timestamp - lastTimestamp;
+      lastTimestamp = timestamp;
+
+      if (isPlaying) {
+        const ch = CHAPTERS[currentChapterIdx];
+        elapsedMs += delta * playbackRate;
+        if (ch && elapsedMs >= ch.duration) {
+          if (currentChapterIdx < CHAPTERS.length - 1) {
+            loadChapter(currentChapterIdx + 1, true);
+          } else {
+            elapsedMs = ch.duration;
+            isPlaying = false;
+            updatePlayButtonsUI();
+            stopVO();
+          }
+        }
+        updateTimelineUI();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function populateVoiceSelector() {
+      const sel = document.getElementById('voiceSelector');
+      if (!sel || !('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (voices.length === 0) {
+        sel.innerHTML = '<option value="">Suara default browser</option>';
+        return;
+      }
+      const idVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('id'));
+      const pool = idVoices.length > 0 ? idVoices : voices;
+      const sorted = [...pool].sort((a, b) => {
+        const score = v => {
+          const n = (v.name || '').toLowerCase();
+          let s = 0;
+          if (n.includes('google bahasa indonesia')) s += 100;
+          if (n.includes('gadis') || n.includes('ardi')) s += 90;
+          if (n.includes('damayanti')) s += 80;
+          if (n.includes('natural') || n.includes('online')) s += 40;
+          if ((v.lang || '').toLowerCase() === 'id-id') s += 20;
+          return s;
+        };
+        return score(b) - score(a);
+      });
+      sel.innerHTML = sorted.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join('');
+      if (selectedVoiceURI && sorted.some(v => v.voiceURI === selectedVoiceURI)) {
+        sel.value = selectedVoiceURI;
+      } else if (sorted.length > 0) {
+        selectedVoiceURI = sorted[0].voiceURI;
+        sel.value = selectedVoiceURI;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelector');
+      if (sel) {
+        selectedVoiceURI = sel.value;
+        replayCurrentVO();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if ('speechSynthesis' in window) {
+        populateVoiceSelector();
+        window.speechSynthesis.onvoiceschanged = populateVoiceSelector;
+      }
+      renderCrewIdBadges();
+      loadChapter(0, false);
+      requestAnimationFrame(tick);
+    });
+  </script>
+</body>
+</html>
